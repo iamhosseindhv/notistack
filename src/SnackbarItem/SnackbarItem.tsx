@@ -11,10 +11,10 @@ import {
 } from '../types';
 import createChainedFunction from '../utils/createChainedFunction';
 import Snackbar from './Snackbar';
-import { makeStyles } from '../utils/styles';
+import { useStyles } from '../utils/styles';
 import MaterialDesignContent from '../ui/MaterialDesignContent';
 
-const styles = makeStyles({
+const styleRules = {
     wrappedRoot: {
         width: '100%',
         position: 'relative',
@@ -25,7 +25,7 @@ const styles = makeStyles({
         left: 0,
         minWidth: '288px',
     },
-});
+};
 
 interface SnackbarItemProps extends Required<Pick<SnackbarProviderProps, 'onEntered' | 'onExited' | 'onClose'>> {
     snack: InternalSnack;
@@ -36,6 +36,7 @@ interface SnackbarItemProps extends Required<Pick<SnackbarProviderProps, 'onEnte
 }
 
 const SnackbarItem: React.FC<SnackbarItemProps> = (props) => {
+    const styles = useStyles(styleRules);
     const timeout = useRef<ReturnType<typeof setTimeout>>();
     const [collapsed, setCollapsed] = useState(true);
 

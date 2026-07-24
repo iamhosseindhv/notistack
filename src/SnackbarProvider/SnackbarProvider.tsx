@@ -18,6 +18,7 @@ import {
     SnackbarMessage,
 } from '../types';
 import createChainedFunction from '../utils/createChainedFunction';
+import { MakeStylesContext, defaultMakeStyles } from '../utils/styles';
 
 const isOptions = (
     messageOrOptions: SnackbarMessage | (OptionsObject & { message?: SnackbarMessage })
@@ -293,7 +294,7 @@ class SnackbarProvider extends Component<SnackbarProviderProps, State> {
 
     render(): JSX.Element {
         const { contextValue } = this.state;
-        const { domRoot, children, dense = false, Components = {}, classes } = this.props;
+        const { domRoot, children, dense = false, Components = {}, classes, makeStyles = defaultMakeStyles } = this.props;
 
         const categ = this.state.snacks.reduce<SnacksByPosition>((acc, current) => {
             const category = originKeyExtractor(current.anchorOrigin);
@@ -332,10 +333,12 @@ class SnackbarProvider extends Component<SnackbarProviderProps, State> {
         });
 
         return (
-            <SnackbarContext.Provider value={contextValue}>
-                {children}
-                {domRoot ? createPortal(snackbars, domRoot) : snackbars}
-            </SnackbarContext.Provider>
+            <MakeStylesContext.Provider value={makeStyles}>
+                <SnackbarContext.Provider value={contextValue}>
+                    {children}
+                    {domRoot ? createPortal(snackbars, domRoot) : snackbars}
+                </SnackbarContext.Provider>
+            </MakeStylesContext.Provider>
         );
     }
 }
