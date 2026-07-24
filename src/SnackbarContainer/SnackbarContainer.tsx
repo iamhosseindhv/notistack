@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import clsx from 'clsx';
 import createTransition from '../transitions/createTransition';
-import { makeStyles, ComponentClasses } from '../utils/styles';
+import { useStyles, ComponentClasses } from '../utils/styles';
 import { breakpoints, originKeyExtractor } from '../utils';
 import { ContainerClassKey, SnackbarProviderProps } from '../types';
 
@@ -14,7 +14,7 @@ const collapseWrapper = `.${ComponentClasses.CollapseWrapper}`;
 
 const xsWidthMargin = 16;
 
-const styles = makeStyles({
+const styleRules = {
     root: {
         boxSizing: 'border-box',
         display: 'flex',
@@ -78,7 +78,7 @@ const styles = makeStyles({
             alignItems: 'center',
         },
     },
-});
+};
 
 interface SnackbarContainerProps {
     children: React.ReactNode;
@@ -88,6 +88,7 @@ interface SnackbarContainerProps {
 }
 
 const SnackbarContainer: React.FC<SnackbarContainerProps> = (props) => {
+    const styles = useStyles(styleRules);
     const { classes = {}, anchorOrigin, dense, children } = props;
 
     const combinedClassname = clsx(

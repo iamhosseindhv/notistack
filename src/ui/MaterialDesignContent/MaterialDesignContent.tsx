@@ -2,9 +2,9 @@ import React, { memo, forwardRef } from 'react';
 import clsx from 'clsx';
 import SnackbarContent from '../../SnackbarContent';
 import { CustomContentProps } from '../../types';
-import { ComponentClasses, makeStyles } from '../../utils/styles';
+import { ComponentClasses, useStyles } from '../../utils/styles';
 
-const classes = makeStyles({
+const styles = {
     root: {
         backgroundColor: '#313131', // dark grey
         fontSize: '0.875rem',
@@ -47,11 +47,12 @@ const classes = makeStyles({
         paddingLeft: '16px',
         marginRight: '-8px',
     },
-});
+};
 
 const ariaDescribedby = 'notistack-snackbar';
 
 const MaterialDesignContent = forwardRef<HTMLDivElement, CustomContentProps>((props, forwardedRef) => {
+    const classes = useStyles(styles);
     const {
         id,
         message,

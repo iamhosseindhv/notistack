@@ -9,16 +9,16 @@ import useForkRef from '../useForkRef';
 import { TransitionProps } from '../../types';
 import getTransitionProps from '../getTransitionProps';
 import createTransition from '../createTransition';
-import { ComponentClasses, makeStyles } from '../../utils/styles';
+import { ComponentClasses, useStyles } from '../../utils/styles';
 
-const classes = makeStyles({
+const styles = {
     root: {
         height: 0,
     },
     entered: {
         height: 'auto',
     },
-});
+};
 
 const collapsedSize = '0px';
 const timeout = 175;
@@ -30,6 +30,7 @@ interface CollapseProps {
 }
 
 const Collapse = React.forwardRef<HTMLDivElement, CollapseProps>((props, ref) => {
+    const classes = useStyles(styles);
     const { children, in: inProp, onExited } = props;
 
     const wrapperRef = React.useRef<HTMLDivElement>(null);

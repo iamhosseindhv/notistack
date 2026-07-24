@@ -1,4 +1,9 @@
 import * as React from 'react';
+import type { CSSAttribute } from 'goober';
+
+export type MakeStyles = <S extends { [key: string]: CSSAttribute }>(
+    styles: S
+) => { [key in keyof S]: string };
 
 export type RequiredBy<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;
 
@@ -373,6 +378,11 @@ export interface SnackbarProviderProps extends SharedProps {
      * using this prop, most likely you also want to apply `position: absolute` to SnackbarContainer.
      */
     domRoot?: HTMLElement;
+    /**
+     * Function used to generate class names from the styles used by notistack.
+     * @default Uses goober's `css` function.
+     */
+    makeStyles?: MakeStyles;
     /**
      * Override or extend the styles applied to the container component or Snackbars.
      */
