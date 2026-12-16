@@ -26,6 +26,13 @@
         "sourceType": "module",
         "project": "./tsconfig.json"
     },
+    "overrides": [
+        {
+            "files": ["test/**/*.test.tsx"],
+            "env": { "jest": true },
+            "parserOptions": { "project": null }
+        }
+    ],
     "rules": {
         "prettier/prettier": "error",
         "@typescript-eslint/no-non-null-assertion": "off",

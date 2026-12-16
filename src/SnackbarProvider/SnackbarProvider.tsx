@@ -248,7 +248,7 @@ class SnackbarProvider extends Component<SnackbarProviderProps, State> {
 
                 return item.entered ? { ...item, open: false } : { ...item, requestClose: true };
             }),
-            queue: queue.filter((item) => item.id !== key),
+            queue: shouldCloseAll ? [] : queue.filter((item) => item.id !== key),
         }));
     };
 
